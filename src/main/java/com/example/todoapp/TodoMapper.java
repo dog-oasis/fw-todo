@@ -14,4 +14,6 @@ public interface TodoMapper {
     Todo findById(@Param("id") Long id);
 
     int update(Todo todo);
+
+    int deleteById(@Param("id") Long id);
 }
