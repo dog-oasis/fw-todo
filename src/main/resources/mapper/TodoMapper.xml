@@ -10,4 +10,19 @@
     INSERT INTO todos (title, detail, category, priority, due_date)
     VALUES (#{title}, #{detail}, #{category}, #{priority}, #{dueDate})
   </insert>
+  <select id="findById" resultType="com.example.todoapp.Todo">
+    SELECT id, title, detail, category, priority, due_date, completed
+    FROM todos
+    WHERE id = #{id}
+  </select>
+  <update id="update">
+    UPDATE todos
+    SET title = #{title},
+        detail = #{detail},
+        category = #{category},
+        priority = #{priority},
+        due_date = #{dueDate},
+        completed = #{completed}
+    WHERE id = #{id}
+  </update>
 </mapper>

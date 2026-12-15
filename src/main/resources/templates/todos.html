@@ -23,7 +23,7 @@
             </thead>
             <tbody>
                 <tr th:each="todo : ${todos}">
-                    <td th:text="${todo.title}"></td>
+                    <td><span th:text="${todo.title}"></span> <a class="link" th:href="@{/todos/{id}/edit(id=${todo.id})}">編集</a></td>
                     <td th:text="${todo.category}"></td>
                     <td th:text="${todo.priority == 1 ? '高' : (todo.priority == 2 ? '中' : '低')}"></td>
                     <td th:text="${todo.dueDate}"></td>
