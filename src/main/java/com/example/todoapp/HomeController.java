@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -26,8 +27,17 @@ public class HomeController {
     }
 
     @GetMapping("/todos")
-    public String todos(Model model) {
-        model.addAttribute("todos", todoMapper.findAll());
+    public String todos(@RequestParam(required = false) String keyword,
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false, defaultValue = "asc") String order, Model model) {
+        if (!"desc".equals(order)) {
+            order = "asc";
+        }
+        model.addAttribute("todos", todoMapper.search(keyword, category, order));
+        model.addAttribute("keyword", keyword == null ? "" : keyword);
+        model.addAttribute("category", category == null ? "" : category);
+        model.addAttribute("order", order);
+        model.addAttribute("categories", java.util.List.of("デザイン", "マーケティング", "プログラミング", "資格", "就職活動"));
         return "todos";
     }
 
