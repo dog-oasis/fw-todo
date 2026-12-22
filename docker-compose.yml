@@ -3,8 +3,10 @@ services:
     image: mysql:8.0
     container_name: fw-mysql
     environment:
+      TZ: Asia/Tokyo
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: todoapp
+    command: --default-time-zone=+09:00
     ports:
       - "3306:3306"
     volumes:

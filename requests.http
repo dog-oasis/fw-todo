@@ -4,7 +4,7 @@ POST http://localhost:8080/api/todos
 Content-Type: application/json
 
 {
-  "title": "",
+  "title": "時刻の確認",
   "category": "マーケティング",
   "priority": 2,
   "dueDate": "2026-04-10"
@@ -27,4 +27,6 @@ Content-Type: application/json
 }
 
 ### 4. 1件削除する
-DELETE http://localhost:8080/api/todos/10
+DELETE http://localhost:8080/api/todos/9
+###
+GET http://localhost:8080/api/holidays
