@@ -1,0 +1,30 @@
+GET http://localhost:8080/api/todos?category=就職活動
+### 1. 1件登録する
+POST http://localhost:8080/api/todos
+Content-Type: application/json
+
+{
+  "title": "競合サイトを3つ調べる",
+  "category": "マーケティング",
+  "priority": 2,
+  "dueDate": "2026-04-10"
+}
+
+### 2. 1件取得する
+GET http://localhost:8080/api/todos/9
+
+### 3. 1件更新する
+PUT http://localhost:8080/api/todos/9
+Content-Type: application/json
+
+{
+  "title": "競合サイトを5つ調べる",
+  "detail": "比較表も作る",
+  "category": "マーケティング",
+  "priority": 2,
+  "dueDate": "2026-04-10",
+  "completed": false
+}
+
+### 4. 1件削除する
+DELETE http://localhost:8080/api/todos/9

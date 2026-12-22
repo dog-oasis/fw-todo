@@ -18,12 +18,12 @@
       <otherwise>ASC</otherwise>
     </choose>
   </select>
-  <insert id="insert">
-    INSERT INTO todos (title, detail, category, priority, due_date)
-    VALUES (#{title}, #{detail}, #{category}, #{priority}, #{dueDate})
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO todos (title, detail, category, priority, due_date, completed)
+    VALUES (#{title}, #{detail}, #{category}, #{priority}, #{dueDate}, COALESCE(#{completed}, false))
   </insert>
   <select id="findById" resultType="com.example.todoapp.Todo">
-    SELECT id, title, detail, category, priority, due_date, completed
+    SELECT id, title, detail, category, priority, due_date, completed, created_at, updated_at
     FROM todos
     WHERE id = #{id}
   </select>
