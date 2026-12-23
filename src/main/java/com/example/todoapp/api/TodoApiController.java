@@ -4,6 +4,7 @@ import java.util.List;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.Map;
+import java.time.LocalDate;
 
 import com.example.todoapp.Todo;
 import com.example.todoapp.TodoService;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import jakarta.validation.Valid;
@@ -35,11 +37,13 @@ public class TodoApiController {
     @GetMapping("/api/todos")
     public List<TodoDto> todos(@RequestParam(required = false) String keyword,
             @RequestParam(required = false) String category,
-            @RequestParam(required = false, defaultValue = "asc") String order) {
+            @RequestParam(required = false, defaultValue = "asc") String order,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
         if (!"desc".equals(order)) {
             order = "asc";
         }
-        return todoService.search(keyword, category, order).stream()
+        return todoService.search(keyword, category, order, from, to).stream()
                 .map(TodoDto::from)
                 .toList();
     }

@@ -121,20 +121,39 @@ body {
 .calendar-nav {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     margin-bottom: 12px;
+    font-size: 17px;
+}
+
+.calendar-nav-months,
+.calendar-nav-pages {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.calendar-todo-link {
+    display: block;
+    width: fit-content;
+}
+
+.container:has(.calendar-table) {
+    max-width: 1280px;
 }
 
 .calendar-table {
     width: 100%;
+    min-width: 700px;
     table-layout: fixed;
     border-collapse: collapse;
 }
 
 .calendar-table th,
 .calendar-table td {
-    height: 72px;
+    height: 140px;
     border: 1px solid #cbd5e1;
-    padding: 8px;
+    padding: 12px;
     text-align: left;
     vertical-align: top;
 }
@@ -143,6 +162,12 @@ body {
     height: auto;
     background: #f1f5f9;
     text-align: center;
+    font-size: 16px;
+}
+
+.calendar-table td {
+    background: #ffffff;
+    font-size: 16px;
 }
 
 .calendar-table th:first-child {
@@ -156,10 +181,10 @@ body {
 @media (max-width: 600px) {
     .calendar-table th,
     .calendar-table td {
-        padding: 4px;
+        padding: 8px;
     }
 
     .calendar-table td {
-        height: 56px;
+        height: 120px;
     }
 }

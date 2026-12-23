@@ -10,8 +10,14 @@
     <main class="container">
         <h1 class="page-title" th:text="|${year}年${month}月|"></h1>
         <nav class="calendar-nav" aria-label="月の移動">
-            <a class="link" th:href="@{/calendar(year=${previousYear}, month=${previousMonth})}">前の月</a>
-            <a class="link" th:href="@{/calendar(year=${nextYear}, month=${nextMonth})}">次の月</a>
+            <div class="calendar-nav-months">
+                <a class="link" th:href="@{/calendar(year=${previousYear}, month=${previousMonth})}">前の月</a>
+                <a class="link" th:href="@{/calendar(year=${nextYear}, month=${nextMonth})}">次の月</a>
+            </div>
+            <div class="calendar-nav-pages">
+                <a class="link" th:href="@{/todos}">表で見る</a>
+                <a class="link" th:href="@{/todos/new}">新規登録</a>
+            </div>
         </nav>
         <table class="calendar-table" th:attr="data-from=${firstDay}, data-to=${lastDay}">
             <thead>
@@ -34,5 +40,64 @@
             </tbody>
         </table>
     </main>
+    <script>
+        async function loadCalendarTodos() {
+            const calendar = document.querySelector(".calendar-table");
+            const from = calendar.dataset.from;
+            const to = calendar.dataset.to;
+            const cells = document.querySelectorAll(".calendar-table td[data-date]");
+            const params = new URLSearchParams({ from, to });
+            const res = await fetch(`/api/todos?${params}`);
+            const todos = await res.json();
+            const holidayRes = await fetch(`/api/holidays?${params}`);
+            const holidays = await holidayRes.json();
+
+            if (holidayRes.headers.has("X-Holidays-Unavailable")) {
+                const message = document.createElement("p");
+                message.textContent = "祝日を取れませんでした";
+                document.body.insertBefore(message, document.body.firstChild);
+            }
+
+            for (const cell of cells) {
+                const date = cell.dataset.date;
+                const dayOfWeek = new Date(`${date}T00:00:00`).getDay();
+                if (dayOfWeek === 0) {
+                    cell.style.backgroundColor = "#fff1f2";
+                } else if (dayOfWeek === 6) {
+                    cell.style.backgroundColor = "#eff6ff";
+                }
+                if (holidays[date]) {
+                    cell.style.backgroundColor = "#fef3c7";
+                    cell.title = holidays[date];
+                }
+            }
+
+            const todayDate = new Date();
+            const today = `${todayDate.getFullYear()}-${String(todayDate.getMonth() + 1).padStart(2, "0")}-${String(todayDate.getDate()).padStart(2, "0")}`;
+
+            for (const cell of cells) {
+                const cellTodos = todos.filter(todo => todo.dueDate === cell.dataset.date);
+                for (const todo of cellTodos.slice(0, 3)) {
+                    const title = document.createElement("a");
+                    title.href = `/todos/${encodeURIComponent(todo.id)}/edit`;
+                    title.className = "link calendar-todo-link";
+                    title.textContent = todo.title;
+                    if (todo.dueDate < today && !todo.completed) {
+                        title.style.color = "#b91c1c";
+                    }
+                    cell.appendChild(title);
+                }
+
+                const remainingCount = cellTodos.length - 3;
+                if (remainingCount > 0) {
+                    const more = document.createElement("div");
+                    more.textContent = `ほか ${remainingCount}件`;
+                    cell.appendChild(more);
+                }
+            }
+        }
+
+        loadCalendarTodos();
+    </script>
 </body>
 </html>
