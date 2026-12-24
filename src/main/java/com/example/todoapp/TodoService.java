@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class TodoService {
 
+    private static final int PAGE_SIZE = 10;
+
     private final TodoMapper todoMapper;
 
     public TodoService(TodoMapper todoMapper) {
@@ -17,11 +19,25 @@ public class TodoService {
     }
 
     public List<Todo> search(String keyword, String category, String order) {
-        return search(keyword, category, order, null, null);
+        return todoMapper.searchAll(keyword, category, order, null, null, true);
+    }
+
+    public List<Todo> search(String keyword, String category, String order, boolean showCompleted) {
+        return todoMapper.searchAll(keyword, category, order, null, null, showCompleted);
+    }
+
+    public List<Todo> searchPage(String keyword, String category, String order, boolean showCompleted,
+            int page) {
+        return todoMapper.search(keyword, category, order, null, null, showCompleted,
+                PAGE_SIZE, (page - 1) * PAGE_SIZE);
+    }
+
+    public int count(String keyword, String category, boolean showCompleted) {
+        return todoMapper.count(keyword, category, showCompleted);
     }
 
     public List<Todo> search(String keyword, String category, String order, LocalDate from, LocalDate to) {
-        return todoMapper.search(keyword, category, order, from, to);
+        return todoMapper.searchAll(keyword, category, order, from, to, true);
     }
 
     public Todo findById(Long id) {

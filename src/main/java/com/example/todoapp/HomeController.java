@@ -29,14 +29,21 @@ public class HomeController {
     @GetMapping("/todos")
     public String todos(@RequestParam(required = false) String keyword,
             @RequestParam(required = false) String category,
-            @RequestParam(required = false, defaultValue = "asc") String order, Model model) {
+            @RequestParam(required = false, defaultValue = "asc") String order,
+            @RequestParam(required = false, defaultValue = "false") boolean showCompleted,
+            @RequestParam(required = false, defaultValue = "1") int page, Model model) {
         if (!"desc".equals(order)) {
             order = "asc";
         }
-        model.addAttribute("todos", todoService.search(keyword, category, order));
+        int totalPages = Math.max(1, (int) Math.ceil(todoService.count(keyword, category, showCompleted) / 10.0));
+        page = Math.max(1, Math.min(page, totalPages));
+        model.addAttribute("todos", todoService.searchPage(keyword, category, order, showCompleted, page));
         model.addAttribute("keyword", keyword == null ? "" : keyword);
         model.addAttribute("category", category == null ? "" : category);
         model.addAttribute("order", order);
+        model.addAttribute("showCompleted", showCompleted);
+        model.addAttribute("page", page);
+        model.addAttribute("totalPages", totalPages);
         model.addAttribute("categories", java.util.List.of("デザイン", "マーケティング", "プログラミング", "資格", "就職活動"));
         return "todos";
     }
